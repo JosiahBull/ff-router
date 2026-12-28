@@ -15,22 +15,26 @@ env:
 jobs:
   test:
     name: Test
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --workspace --all-features
+      - name: Compile the Apple Silicon release target
+        run: |
+          rustup target add aarch64-apple-darwin
+          cargo build --locked --workspace --all-features --target aarch64-apple-darwin
 
   fmt:
     name: Rustfmt
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
       - run: cargo fmt --all --check
 
   clippy:
     name: Clippy
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
